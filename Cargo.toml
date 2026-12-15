@@ -1,0 +1,59 @@
+[package]
+name = "milkydl"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "奶泡芙芙归档下载器（无头 CLI）"
+
+[dependencies]
+anyhow = { version = "1.0.103", features = ["backtrace"] }
+arc-swap = { version = "1.9.2", features = ["serde"] }
+async-stream = "0.3.6"
+async-tempfile = { version = "0.8.0", features = ["uuid"] }
+chrono = { version = "0.4.45", features = ["serde"] }
+clap = { version = "4.6.1", features = ["env", "string", "derive"] }
+cookie = "0.18.1"
+float-ord = "0.3.2"
+futures = "0.3.32"
+hex = "0.4.3"
+leaky-bucket = "1.1.2"
+md5 = "0.8.1"
+memchr = "2.8.3"
+once_cell = "1.21.4"
+parking_lot = "0.12.5"
+prost = "0.14.4"
+rand = "0.10.2"
+regex = "1.13.0"
+reqwest = { version = "0.13.4", features = [
+    "query",
+    "form",
+    "charset",
+    "cookies",
+    "gzip",
+    "http2",
+    "json",
+    "rustls-no-provider",
+    "stream",
+], default-features = false }
+rsa = { version = "0.10.0-rc.18", features = ["sha2"] }
+rustls = { version = "0.23.41", default-features = false, features = ["ring"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = { version = "1.0.150", features = ["preserve_order"] }
+serde_urlencoded = "0.7.1"
+sha2 = "0.10.9"
+strum = { version = "0.28.0", features = ["derive"] }
+thiserror = "2.0.18"
+tokio = { version = "1.52.3", features = ["full"] }
+tokio-util = { version = "0.7.18", features = ["io", "rt"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["chrono", "env-filter"] }
+ua_generator = { version = "0.5.70", default-features = false }
+qrcode = "0.14"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
