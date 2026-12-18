@@ -12,7 +12,7 @@
 - 归档输出格式：见 §5（归档数据规范 v1.0）。
 
 ```
-milky-dl/
+milkydl/
 ├─ Cargo.toml / Cargo.lock
 ├─ README.md
 ├─ docs/

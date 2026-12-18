@@ -25,7 +25,7 @@ cargo build --release   # 产物：target/release/milkydl.exe
 cargo test
 ```
 
-供 milkypuffie 使用时，将构建产物放到其 `resources/milkydl/milkydl.exe`；开发期也可直接使用 `../milky-dl/target/release/milkydl.exe`。
+供 milkypuffie 使用时，将构建产物放到其 `resources/milkydl/milkydl.exe`；开发期也可直接使用 `../milkydl/target/release/milkydl.exe`。
 
 ## 使用
 
